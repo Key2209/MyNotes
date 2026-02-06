@@ -129,11 +129,44 @@ include_directories(${PROJECT_SOURCE_DIR}/include)
 
 
 
+# Git
 
+## 将最新的 main 分支合并到你的分支 
 
+### 1. **在处理冲突前，先确认本地修改已暂存或记录，避免意外丢失** 
 
+```Bash
+# 查看当前修改状态（确保没有未追踪的重要文件）
+git status
+# 若有未提交的修改，先暂存
+git add .
+git commit -m "你的修改"
+# 若需要临时保存修改（推荐，尤其修改较多时）
+git stash save "暂存本地修改：解决冲突前"  
+# 用stash临时存储，避免冲突时丢失
+```
 
+### 2.  **先确保你在你的分支 ** 
 
+```bash
+git checkout hwl
+```
+
+### 3. **拉取远程最新代码（获取冲突源）**
+
+```bash
+# 拉取远程main分支的最新代码（不自动合并，仅获取数据）
+git fetch origin main
+```
+
+为什么用`fetch`而不是`pull`？`pull = fetch + merge`，直接`pull`可能在有本地修改时强制触发冲突，而`fetch`先获取远程数据，让我们主动控制合并时机，更安全。
+
+### 4.**将远程最新代码合并到本地分支，此时会触发冲突提示**
+
+```Bash
+#将远程的 main 分支合并到我当前所在的分支,把 origin/main 合并到 hwl
+git merge origin/main
+```
 
 # ESP32IDF
 
